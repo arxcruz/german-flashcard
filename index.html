@@ -1,78 +1,89 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flashcards de Alemão</title>
-    <link rel="stylesheet" href="style.css">
+    <title>German Flashcards</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
     <div id="tela-config">
         <h1 data-translate-key="configTitle">Configurar Jogo</h1>
-        
-        <div class="config-option">
-            <label for="lang-select" data-translate-key="languageLabel">Idioma da Interface:</label>
-            <select id="lang-select">
-                <option value="pt">Português</option>
-                <option value="en">English</option>
-                <option value="ru">Русский</option>
-                <option value="it">Italiano</option>
-            </select>
-        </div>
 
-        <div id="secao-treino-erros" class="hidden">
-            <p id="contador-erros-salvos" data-translate-key="savedErrorsCounter">Você tem X palavras para treinar.</p>
-            <div class="botoes-treino">
-                <button id="treinar-erros-btn" data-translate-key="trainWrongWordsBtn">Treinar Palavras Erradas</button>
-                <button id="limpar-erros-btn" class="btn-secundario" data-translate-key="clearListBtn">Limpar Lista</button>
+        <div id="main-menu">
+            <div class="config-option">
+                <label for="lang-select" data-translate-key="languageLabel">Idioma da Interface:</label>
+                <select id="lang-select">
+                    <option value="pt">Português</option>
+                    <option value="en">English</option>
+                    <option value="ru">Русский</option>
+                    <option value="it">Italiano</option>
+                </select>
             </div>
+
+            <button id="open-memory-menu-btn" class="btn-exercise" data-translate-key="startMemoryGameMenuBtn">Iniciar Memory Game</button>
+            <button id="iniciar-adjetivos-btn" class="btn-exercise" data-translate-key="adjectiveExerciseBtn">Declinação de Adjetivos</button>
         </div>
 
-        <hr>
+        <div id="memory-game-config" class="hidden">
+            <div id="secao-treino-erros" class="hidden">
+                <p id="contador-erros-salvos" data-translate-key="savedErrorsCounter">Você tem X palavras para treinar.</p>
+                <div class="botoes-treino">
+                    <button id="treinar-erros-btn" data-translate-key="trainWrongWordsBtn">Treinar Palavras Erradas</button>
+                    <button id="limpar-erros-btn" class="btn-secundario" data-translate-key="clearListBtn">Limpar Lista</button>
+                </div>
+            </div>
 
-        <p id="iniciar-novo-jogo-label" data-translate-key="startNormalGameLabel">... ou inicie um novo jogo normal:</p>
+            <div class="config-option">
+                <label for="csv-select" data-translate-key="csvLabel">Arquivo de Palavras:</label>
+                <select id="csv-select">
+                    <option value="" data-translate-key="pleaseSelectCSV">Por favor, selecione...</option>
+                    <option value="data/verbos-alemao-para-portugues.csv">Verbos Alemão -> Português</option>
+                    <option value="data/palavras-alemao-para-portugues.csv">Palavras Alemão -> Português</option>
+                    <option value="data/verbos-portugues-para-alemao.csv">Verbos Português -> Alemão</option>
+                    <option value="data/palavras-portugues-para-alemao.csv">Palavras Português -> Alemão</option>
+                    <option value="data/verbos-alemao-para-ingles.csv">Verbs German -> English</option>
+                    <option value="data/verbos-alemao-para-russo.csv">Verbs German -> Russian</option>
+                    <option value="data/verbos-alemao-para-italiano.csv">Verbi Tedesco -> Italiano</option>
+                    <option value="data/palavras-alemao-para-italiano.csv">Parole Tedesco -> Italiano</option>
+                    <option value="data/verbos-italiano-para-alemao.csv">Verbi Italiano -> Tedesco</option>
+                    <option value="data/palavras-italiano-para-alemao.csv">Parole Italiano -> Tedesco</option>
+                </select>
+            </div>
 
-        <div class="config-option">
-            <label for="csv-select" data-translate-key="csvLabel">Arquivo de Palavras:</label>
-            <select id="csv-select">
-                <option value="" data-translate-key="pleaseSelectCSV">Por favor, selecione...</option>
-                <option value="verbos-alemao-para-portugues.csv">Verbos Alemão -> Português</option>
-                <option value="palavras-alemao-para-portugues.csv">Palavras Alemão -> Português</option>
-                <option value="verbos-portugues-para-alemao.csv">Verbos Português -> Alemão</option>
-                <option value="palavras-portugues-para-alemao.csv">Palavras Português -> Alemão</option>
-                <option value="verbos-alemao-para-ingles.csv">Verbs German -> English</option>
-                <option value="verbos-alemao-para-russo.csv">Verbs German -> Russian</option>
-                <option value="verbos-alemao-para-italiano.csv">Verbi Tedesco -> Italiano</option>
-                <option value="palavras-alemao-para-italiano.csv">Parole Tedesco -> Italiano</option>
-                <option value="verbos-italiano-para-alemao.csv">Verbi Italiano -> Tedesco</option>
-                <option value="palavras-italiano-para-alemao.csv">Parole Italiano -> Tedesco</option>
-            </select>
+            <div class="config-option">
+                <label for="nivel-select" data-translate-key="levelLabel">Nível das palavras:</label>
+                <select id="nivel-select" disabled></select>
+            </div>
+            <div class="config-option">
+                <label for="quantidade-select" data-translate-key="quantityLabel">Quantidade de palavras:</label>
+                <select id="quantidade-select" disabled>
+                    <option value="10">10</option>
+                    <option value="20">20</option>
+                    <option value="30">30</option>
+                    <option value="all" data-translate-key="allWords">Todas</option>
+                </select>
+            </div>
+            <div class="config-option">
+                <label for="timeout-select" data-translate-key="timeoutLabel">Tempo para o próximo card:</label>
+                <select id="timeout-select" disabled>
+                    <option value="5000" data-translate-key="slow">Lento (5s)</option>
+                    <option value="3500" selected data-translate-key="normal">Normal (3.5s)</option>
+                    <option value="2000" data-translate-key="fast">Rápido (2s)</option>
+                </select>
+            </div>
+
+            <button id="iniciar-btn" disabled data-translate-key="startGameBtn">Iniciar Jogo</button>
+            <button id="back-to-main-menu-btn" class="btn-secundario" data-translate-key="backToMainMenuBtn">Voltar ao menu principal</button>
         </div>
 
-        <div class="config-option">
-            <label for="nivel-select" data-translate-key="levelLabel">Nível das palavras:</label>
-            <select id="nivel-select" disabled></select>
-        </div>
-        <div class="config-option">
-            <label for="quantidade-select" data-translate-key="quantityLabel">Quantidade de palavras:</label>
-            <select id="quantidade-select" disabled>
-                <option value="10">10</option>
-                <option value="20">20</option>
-                <option value="30">30</option>
-                <option value="all" data-translate-key="allWords">Todas</option>
-            </select>
-        </div>
-        <div class="config-option">
-            <label for="timeout-select" data-translate-key="timeoutLabel">Tempo para o próximo card:</label>
-            <select id="timeout-select" disabled>
-                <option value="5000" data-translate-key="slow">Lento (5s)</option>
-                <option value="3500" selected data-translate-key="normal">Normal (3.5s)</option>
-                <option value="2000" data-translate-key="fast">Rápido (2s)</option>
-            </select>
-        </div>
-
-        <button id="iniciar-btn" disabled data-translate-key="startGameBtn">Iniciar Jogo</button>
+        <select id="adj-quantidade-select" class="hidden">
+            <option value="10">10</option>
+            <option value="20">20</option>
+            <option value="30">30</option>
+            <option value="all" data-translate-key="allWords">Todas</option>
+        </select>
     </div>
 
     <div id="game-container" class="hidden">
@@ -103,7 +114,71 @@
         </div>
     </div>
 
-    <script src="translations.js"></script>
-    <script src="script.js"></script>
+    <div id="adjective-container" class="hidden">
+        <div id="adj-header">
+            <div id="adj-score">
+                <span><span data-translate-key="correctCounter">Acertos:</span> <span id="adj-acertos">0</span></span>
+                <span><span data-translate-key="errorCounter">Erros:</span> <span id="adj-erros">0</span></span>
+                <span id="adj-progress"></span>
+            </div>
+            <div class="adj-header-actions">
+                <button id="adj-rules-btn" class="btn-secundario" data-translate-key="adjRulesBtn">Rules</button>
+                <button id="adj-back-btn" data-translate-key="adjBackBtn">Menu</button>
+            </div>
+        </div>
+        <div id="adj-rules-panel" class="hidden">
+            <h3 data-translate-key="adjRulesTitle">Adjective Declension Rules</h3>
+            <p data-translate-key="adjRulesIntro">Use these endings for adjective declension.</p>
+
+            <h4 data-translate-key="adjRulesDefiniteTitle">With der/die/das (definite article)</h4>
+            <table class="adj-rules-table">
+                <thead>
+                    <tr><th>Kasus</th><th>Mask.</th><th>Fem.</th><th>Neut.</th><th>Plural</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Nominativ</td><td>-e</td><td>-e</td><td>-e</td><td>-en</td></tr>
+                    <tr><td>Akkusativ</td><td>-en</td><td>-e</td><td>-e</td><td>-en</td></tr>
+                    <tr><td>Dativ</td><td>-en</td><td>-en</td><td>-en</td><td>-en</td></tr>
+                    <tr><td>Genitiv</td><td>-en</td><td>-en</td><td>-en</td><td>-en</td></tr>
+                </tbody>
+            </table>
+
+            <h4 data-translate-key="adjRulesIndefiniteTitle">With ein/eine/ein (indefinite article)</h4>
+            <table class="adj-rules-table">
+                <thead>
+                    <tr><th>Kasus</th><th>Mask.</th><th>Fem.</th><th>Neut.</th><th>Plural (keine)</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Nominativ</td><td>-er</td><td>-e</td><td>-es</td><td>-en</td></tr>
+                    <tr><td>Akkusativ</td><td>-en</td><td>-e</td><td>-es</td><td>-en</td></tr>
+                    <tr><td>Dativ</td><td>-en</td><td>-en</td><td>-en</td><td>-en</td></tr>
+                    <tr><td>Genitiv</td><td>-en</td><td>-en</td><td>-en</td><td>-en</td></tr>
+                </tbody>
+            </table>
+
+            <h4 data-translate-key="adjRulesPluralTitle">Plural quick guide</h4>
+            <ul class="adj-rules-list">
+                <li><strong>mit die/den</strong>: immer <strong>-en</strong></li>
+                <li><strong>mit keine</strong>: immer <strong>-en</strong></li>
+                <li><strong>ohne Artikel</strong>: Nom./Akk. <strong>-e</strong>, Dat. <strong>-en</strong>, Gen. <strong>-er</strong></li>
+            </ul>
+            <button id="adj-close-rules-btn" class="btn-secundario" data-translate-key="adjCloseRulesBtn">Back to exercise</button>
+        </div>
+        <div id="adj-card">
+            <p id="adj-sentence-display"></p>
+            <small id="adj-hint-display"></small>
+            <p id="adj-feedback-display"></p>
+            <p id="adj-translation-display"></p>
+        </div>
+        <div id="adj-opcoes-container"></div>
+        <button id="adj-next-btn" class="hidden" data-translate-key="adjNextBtn">Próximo</button>
+        <div id="adj-fim" class="hidden">
+            <p id="adj-resultado"></p>
+            <button id="adj-jogar-novamente-btn" data-translate-key="adjPlayAgainBtn">Jogar Novamente</button>
+            <button id="adj-menu-btn" class="btn-secundario" data-translate-key="adjMenuBtn">Menu</button>
+        </div>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
 </body>
 </html>

@@ -11,7 +11,7 @@ body {
     box-sizing: border-box;
 }
 
-#tela-config, #game-container {
+#tela-config, #game-container, #adjective-container {
     background-color: white;
     padding: 2rem;
     border-radius: 10px;
@@ -29,6 +29,21 @@ body {
 .config-option { 
     margin: 1.25rem 0; 
     text-align: left; 
+}
+
+#main-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+#memory-game-config {
+    text-align: left;
+}
+
+#back-to-main-menu-btn {
+    width: 100%;
+    margin-top: 0.75rem;
 }
 
 .config-option label { 
@@ -276,5 +291,216 @@ button.errado {
     border-radius: 5px;
 }
 #jogar-novamente-btn:hover {
+    background-color: #218838;
+}
+
+/* --- Adjective Declension Exercise --- */
+.section-label {
+    text-align: center;
+    color: #888;
+    font-weight: bold;
+    margin: 0 0 0.5rem 0;
+}
+
+.btn-exercise {
+    width: 100%;
+    padding: 0.85rem;
+    font-size: 1rem;
+    font-weight: bold;
+    background-color: #6f42c1;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.btn-exercise:hover {
+    background-color: #5a32a3;
+}
+
+#adj-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+#adj-score {
+    display: flex;
+    gap: 20px;
+    font-size: 1rem;
+    flex-grow: 1;
+    font-weight: 500;
+}
+
+#adj-back-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    background-color: #6c757d;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+#adj-back-btn:hover {
+    background-color: #5a6268;
+}
+
+.adj-header-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+#adj-rules-panel {
+    text-align: left;
+    background-color: #f8f9fb;
+    border: 1px solid #e3e7ef;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+#adj-rules-panel h3 {
+    margin-top: 0;
+}
+
+#adj-rules-panel h4 {
+    margin-bottom: 0.5rem;
+}
+
+.adj-rules-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.adj-rules-table th,
+.adj-rules-table td {
+    border: 1px solid #d6dce5;
+    padding: 0.35rem 0.45rem;
+    text-align: center;
+}
+
+.adj-rules-table th:first-child,
+.adj-rules-table td:first-child {
+    text-align: left;
+    font-weight: 600;
+}
+
+.adj-rules-list {
+    margin-top: 0.25rem;
+    margin-bottom: 1rem;
+    padding-left: 1.1rem;
+}
+
+.adj-rules-list li {
+    margin: 0.25rem 0;
+}
+
+#adj-card {
+    background-color: #e9ecef;
+    padding: 1.5rem 2rem;
+    border-radius: 8px;
+    min-height: 130px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#adj-sentence-display {
+    font-size: 1.6rem;
+    font-weight: 500;
+    line-height: 1.5;
+    margin: 0 0 0.4rem 0;
+    word-break: break-word;
+}
+
+.adj-blank {
+    color: #007bff;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.adj-answer {
+    background-color: #28a745;
+    color: white;
+    padding: 0 3px;
+    border-radius: 3px;
+    font-weight: bold;
+}
+
+#adj-hint-display {
+    color: #888;
+    font-size: 0.85rem;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+#adj-feedback-display {
+    font-size: 1.1rem;
+    font-weight: bold;
+    min-height: 1.4rem;
+    margin: 0.4rem 0 0 0;
+}
+
+#adj-translation-display {
+    font-size: 1rem;
+    font-style: italic;
+    color: #555;
+    margin: 0.3rem 0 0 0;
+    min-height: 1.2rem;
+}
+
+#adj-opcoes-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+    margin-top: 1.5rem;
+}
+
+#adj-opcoes-container button {
+    padding: 0.75rem 1.4rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    font-family: monospace;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    background-color: #fff;
+    cursor: pointer;
+    min-width: 72px;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+#adj-opcoes-container button:hover:not(:disabled) {
+    background-color: #f8f9fa;
+    transform: translateY(-2px);
+}
+
+#adj-fim {
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+#adj-jogar-novamente-btn {
+    padding: 1rem;
+    font-size: 1.1rem;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+#adj-jogar-novamente-btn:hover {
     background-color: #218838;
 }

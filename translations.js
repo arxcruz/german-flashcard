@@ -2,7 +2,7 @@ const translations = {
   // --- Traduções em Português ---
   pt: {
     // Tela de Configuração
-    configTitle: "Configurar Jogo",
+    configTitle: "Menu Principal",
     levelLabel: "Nível das palavras:",
     allLevels: "Todos os Níveis",
     quantityLabel: "Quantidade de palavras:",
@@ -20,6 +20,8 @@ const translations = {
     trainWrongWordsBtn: "Treinar Palavras Erradas",
     clearListBtn: "Limpar Lista",
     startNormalGameLabel: "... ou inicie um novo jogo normal:",
+    startMemoryGameMenuBtn: "Iniciar Memory Game",
+    backToMainMenuBtn: "Voltar ao menu principal",
     errorListCleared: "Lista de erros foi limpa!",
 
     // Tela do Jogo
@@ -42,13 +44,32 @@ const translations = {
     
     // Alertas e Erros
     noWordsForLevel: "Não há palavras do nível {level} na lista.",
-    csvError: "Erro ao carregar dados do jogo. Verifique o arquivo CSV."
+    csvError: "Erro ao carregar dados do jogo. Verifique o arquivo CSV.",
+
+    // Exercício de Declinação de Adjetivos
+    otherExercisesLabel: "Outros exercícios:",
+    adjectiveExerciseBtn: "Declinação de Adjetivos",
+    adjBackBtn: "Menu",
+    adjCorrect: "Correto!",
+    adjIncorrect: "Errado! Terminação correta:",
+    adjEndTitle: "Exercício Concluído!",
+    adjEndScore: "Pontuação: {correct} de {total}",
+    adjNextBtn: "Próximo",
+    adjPlayAgainBtn: "Jogar Novamente",
+    adjMenuBtn: "Menu",
+    adjRulesBtn: "Regras",
+    adjCloseRulesBtn: "Voltar ao exercício",
+    adjRulesTitle: "Regras de declinação dos adjetivos",
+    adjRulesIntro: "Use estas terminações para declinar adjetivos.",
+    adjRulesDefiniteTitle: "Com der/die/das (artigo definido)",
+    adjRulesIndefiniteTitle: "Com ein/eine/ein (artigo indefinido)",
+    adjRulesPluralTitle: "Resumo rápido do plural"
   },
 
   // --- Traduções em Inglês ---
   en: {
     // Setup Screen
-    configTitle: "Game Setup",
+    configTitle: "Main Menu",
     levelLabel: "Word level:",
     allLevels: "All Levels",
     quantityLabel: "Number of words:",
@@ -66,6 +87,8 @@ const translations = {
     trainWrongWordsBtn: "Train Wrong Words",
     clearListBtn: "Clear List",
     startNormalGameLabel: "... or start a new normal game:",
+    startMemoryGameMenuBtn: "Start memory game",
+    backToMainMenuBtn: "Back to main menu",
     errorListCleared: "Error list has been cleared!",
 
 
@@ -89,13 +112,32 @@ const translations = {
 
     // Alerts and Errors
     noWordsForLevel: "There are no words for level {level} in the list.",
-    csvError: "Error loading game data. Please check the CSV file."
+    csvError: "Error loading game data. Please check the CSV file.",
+
+    // Adjective Declension Exercise
+    otherExercisesLabel: "Other exercises:",
+    adjectiveExerciseBtn: "Adjective Declensions",
+    adjBackBtn: "Menu",
+    adjCorrect: "Correct!",
+    adjIncorrect: "Wrong! Correct ending:",
+    adjEndTitle: "Exercise Complete!",
+    adjEndScore: "Score: {correct} out of {total}",
+    adjNextBtn: "Next",
+    adjPlayAgainBtn: "Play Again",
+    adjMenuBtn: "Menu",
+    adjRulesBtn: "Rules",
+    adjCloseRulesBtn: "Back to exercise",
+    adjRulesTitle: "Adjective declension rules",
+    adjRulesIntro: "Use these endings for adjective declension.",
+    adjRulesDefiniteTitle: "With der/die/das (definite article)",
+    adjRulesIndefiniteTitle: "With ein/eine/ein (indefinite article)",
+    adjRulesPluralTitle: "Plural quick guide"
   },
 
   // --- Traduções em Russo ---
   ru: {
     // Setup Screen
-    configTitle: "Настройка игры",
+    configTitle: "Главное меню",
     levelLabel: "Уровень слов:",
     allLevels: "Все уровни",
     quantityLabel: "Количество слов:",
@@ -113,6 +155,8 @@ const translations = {
     trainWrongWordsBtn: "Тренировать слова с ошибками",
     clearListBtn: "Очистить список",
     startNormalGameLabel: "... или начните новую обычную игру:",
+    startMemoryGameMenuBtn: "Запустить Memory Game",
+    backToMainMenuBtn: "Назад в главное меню",
     errorListCleared: "Список ошибок очищен!",
 
     // Game Screen
@@ -135,13 +179,32 @@ const translations = {
 
     // Alerts and Errors
     noWordsForLevel: "В списке нет слов уровня {level}.",
-    csvError: "Ошибка загрузки данных игры. Проверьте CSV-файл."
+    csvError: "Ошибка загрузки данных игры. Проверьте CSV-файл.",
+
+    // Упражнение на склонение прилагательных
+    otherExercisesLabel: "Другие упражнения:",
+    adjectiveExerciseBtn: "Склонение прилагательных",
+    adjBackBtn: "Меню",
+    adjCorrect: "Правильно!",
+    adjIncorrect: "Неправильно! Правильное окончание:",
+    adjEndTitle: "Упражнение завершено!",
+    adjEndScore: "Результат: {correct} из {total}",
+    adjNextBtn: "Следующий",
+    adjPlayAgainBtn: "Играть снова",
+    adjMenuBtn: "Меню",
+    adjRulesBtn: "Правила",
+    adjCloseRulesBtn: "Назад к упражнению",
+    adjRulesTitle: "Правила склонения прилагательных",
+    adjRulesIntro: "Используйте эти окончания для склонения прилагательных.",
+    adjRulesDefiniteTitle: "С der/die/das (определенный артикль)",
+    adjRulesIndefiniteTitle: "С ein/eine/ein (неопределенный артикль)",
+    adjRulesPluralTitle: "Кратко о множественном числе"
   },
 
   // --- Traduzioni in Italiano ---
   it: {
     // Schermata di Configurazione
-    configTitle: "Configura Gioco",
+    configTitle: "Menu principale",
     levelLabel: "Livello delle parole:",
     allLevels: "Tutti i Livelli",
     quantityLabel: "Quantità di parole:",
@@ -159,6 +222,8 @@ const translations = {
     trainWrongWordsBtn: "Esercita Parole Sbagliate",
     clearListBtn: "Cancella Lista",
     startNormalGameLabel: "... o inizia un nuovo gioco normale:",
+    startMemoryGameMenuBtn: "Avvia memory game",
+    backToMainMenuBtn: "Torna al menu principale",
     errorListCleared: "La lista degli errori è stata cancellata!",
 
     // Schermata di Gioco
@@ -181,6 +246,25 @@ const translations = {
 
     // Avvisi ed Errori
     noWordsForLevel: "Non ci sono parole del livello {level} nella lista.",
-    csvError: "Errore nel caricamento dei dati del gioco. Controlla il file CSV."
+    csvError: "Errore nel caricamento dei dati del gioco. Controlla il file CSV.",
+
+    // Esercizio di declinazione degli aggettivi
+    otherExercisesLabel: "Altri esercizi:",
+    adjectiveExerciseBtn: "Declinazione degli aggettivi",
+    adjBackBtn: "Menu",
+    adjCorrect: "Corretto!",
+    adjIncorrect: "Sbagliato! Terminazione corretta:",
+    adjEndTitle: "Esercizio completato!",
+    adjEndScore: "Punteggio: {correct} su {total}",
+    adjNextBtn: "Prossimo",
+    adjPlayAgainBtn: "Gioca di nuovo",
+    adjMenuBtn: "Menu",
+    adjRulesBtn: "Regole",
+    adjCloseRulesBtn: "Torna all'esercizio",
+    adjRulesTitle: "Regole di declinazione degli aggettivi",
+    adjRulesIntro: "Usa queste desinenze per declinare gli aggettivi.",
+    adjRulesDefiniteTitle: "Con der/die/das (articolo determinativo)",
+    adjRulesIndefiniteTitle: "Con ein/eine/ein (articolo indeterminativo)",
+    adjRulesPluralTitle: "Guida rapida al plurale"
   }
 };
