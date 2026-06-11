@@ -60,6 +60,7 @@ let adjAcertos = 0;
 let adjErros = 0;
 let adjAnswered = false;
 let adjTimer = null;
+let adjWrongAnswers = [];
 
 const telaConfig = document.getElementById('tela-config');
 const adjectiveContainer = document.getElementById('adjective-container');
@@ -77,16 +78,21 @@ const adjResultado = document.getElementById('adj-resultado');
 const adjRulesPanel = document.getElementById('adj-rules-panel');
 const adjQuantidadeSelect = document.getElementById('adj-quantidade-select');
 
+function setAdjFimVisible(isVisible) {
+    adjFimContainer.classList.toggle('hidden', !isVisible);
+    adjFimContainer.style.display = isVisible ? 'flex' : 'none';
+}
+
 function setAdjRulesVisibility(showRules) {
     adjRulesPanel.classList.toggle('hidden', !showRules);
     adjCard.classList.toggle('hidden', showRules);
     adjOpcoesContainer.classList.toggle('hidden', showRules);
     if (showRules) {
-        adjFimContainer.classList.add('hidden');
+        setAdjFimVisible(false);
         return;
     }
     if (adjCurrentIndex >= adjExercises.length) {
-        adjFimContainer.classList.remove('hidden');
+        setAdjFimVisible(true);
     }
 }
 
@@ -99,10 +105,14 @@ export function iniciarAdjetivos() {
     adjCurrentIndex = 0;
     adjAcertos = 0;
     adjErros = 0;
+    adjWrongAnswers = [];
     adjAcertosEl.innerText = 0;
     adjErrosEl.innerText = 0;
     setAdjRulesVisibility(false);
-    adjFimContainer.classList.add('hidden');
+    adjCard.classList.remove('hidden');
+    adjOpcoesContainer.classList.remove('hidden');
+    setAdjFimVisible(false);
+    document.querySelector('#adj-erros-lista ul').innerHTML = '';
     telaConfig.classList.add('hidden');
     adjectiveContainer.classList.remove('hidden');
     carregarProximoAdjetivo();
@@ -115,6 +125,7 @@ function carregarProximoAdjetivo() {
     adjFeedbackDisplay.style.color = '';
     adjTranslationDisplay.innerText = '';
     adjOpcoesContainer.innerHTML = '';
+    setAdjFimVisible(false);
 
     if (adjCurrentIndex >= adjExercises.length) {
         mostrarFimAdjetivos();
@@ -165,6 +176,7 @@ function verificarDeclinacao(chosen, btn) {
         btn.classList.add('errado');
         adjFeedbackDisplay.innerText = `${t('adjIncorrect')} -${correct}`;
         adjFeedbackDisplay.style.color = '#dc3545';
+        adjWrongAnswers.push({ exercise: ex, chosen, correct });
     }
 
     adjTimer = setTimeout(() => {
@@ -181,7 +193,26 @@ function mostrarFimAdjetivos() {
     adjFeedbackDisplay.innerText = '';
     adjTranslationDisplay.innerText = '';
     adjResultado.innerText = t('adjEndScore', { correct: adjAcertos, total: adjExercises.length });
-    adjFimContainer.classList.remove('hidden');
+
+    const errosListaContainer = document.getElementById('adj-erros-lista');
+    const listaUl = errosListaContainer.querySelector('ul');
+    listaUl.innerHTML = '';
+
+    if (adjWrongAnswers.length > 0) {
+        errosListaContainer.querySelector('h3').style.display = 'block';
+        adjWrongAnswers.forEach(({ exercise, chosen, correct }) => {
+            const li = document.createElement('li');
+            const fullSentence = `${exercise.pre}${correct}${exercise.suf}`;
+            li.innerHTML = `<strong>${fullSentence}</strong><br>`
+                + `<small>${t('adjYourAnswer')}: -${chosen} → ${t('adjCorrectAnswer')}: -${correct}</small>`;
+            listaUl.appendChild(li);
+        });
+    } else {
+        errosListaContainer.querySelector('h3').style.display = 'none';
+        listaUl.innerHTML = `<li>${t('adjNoErrors')}</li>`;
+    }
+
+    setAdjFimVisible(true);
 }
 
 export function setupAdjectiveListeners() {

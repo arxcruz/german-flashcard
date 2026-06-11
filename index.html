@@ -9,7 +9,13 @@
 <body>
 
     <div id="tela-config">
-        <h1 data-translate-key="configTitle">Configurar Jogo</h1>
+        <div class="config-header">
+            <h1 data-translate-key="configTitle">Configurar Jogo</h1>
+            <button id="dark-mode-toggle" class="dark-mode-btn" aria-label="Toggle dark mode">
+                <span class="icon-light">&#9790;</span>
+                <span class="icon-dark">&#9788;</span>
+            </button>
+        </div>
 
         <div id="main-menu">
             <div class="config-option">
@@ -156,11 +162,23 @@
                 </tbody>
             </table>
 
+            <h4 data-translate-key="adjRulesNoArticleTitle">Without article (ohne Artikel)</h4>
+            <table class="adj-rules-table">
+                <thead>
+                    <tr><th>Kasus</th><th>Mask.</th><th>Fem.</th><th>Neut.</th><th>Plural</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Nominativ</td><td>-er</td><td>-e</td><td>-es</td><td>-e</td></tr>
+                    <tr><td>Akkusativ</td><td>-en</td><td>-e</td><td>-es</td><td>-e</td></tr>
+                    <tr><td>Dativ</td><td>-em</td><td>-er</td><td>-em</td><td>-en</td></tr>
+                    <tr><td>Genitiv</td><td>-en</td><td>-er</td><td>-en</td><td>-er</td></tr>
+                </tbody>
+            </table>
+
             <h4 data-translate-key="adjRulesPluralTitle">Plural quick guide</h4>
             <ul class="adj-rules-list">
                 <li><strong>mit die/den</strong>: immer <strong>-en</strong></li>
                 <li><strong>mit keine</strong>: immer <strong>-en</strong></li>
-                <li><strong>ohne Artikel</strong>: Nom./Akk. <strong>-e</strong>, Dat. <strong>-en</strong>, Gen. <strong>-er</strong></li>
             </ul>
             <button id="adj-close-rules-btn" class="btn-secundario" data-translate-key="adjCloseRulesBtn">Back to exercise</button>
         </div>
@@ -173,6 +191,10 @@
         <div id="adj-opcoes-container"></div>
         <div id="adj-fim" class="hidden">
             <p id="adj-resultado"></p>
+            <div id="adj-erros-lista">
+                <h3 data-translate-key="adjErrorListTitle">Frases que você errou:</h3>
+                <ul></ul>
+            </div>
             <button id="adj-jogar-novamente-btn" data-translate-key="adjPlayAgainBtn">Jogar Novamente</button>
             <button id="adj-menu-btn" class="btn-secundario" data-translate-key="adjMenuBtn">Menu</button>
         </div>

@@ -4,6 +4,7 @@ import { getSavedErrors, clearSavedErrors, updateTrainSectionVisibility } from '
 import { prepararJogo, iniciarPartida, replayGame } from './memory-game.js';
 import { iniciarAdjetivos, setupAdjectiveListeners } from './adjective-game.js';
 
+const darkModeToggle = document.getElementById('dark-mode-toggle');
 const telaConfig = document.getElementById('tela-config');
 const gameContainer = document.getElementById('game-container');
 const langSelect = document.getElementById('lang-select');
@@ -67,6 +68,21 @@ novoJogoBtn.addEventListener('click', () => {
 
 iniciarAdjetivosBtn.addEventListener('click', iniciarAdjetivos);
 setupAdjectiveListeners();
+
+if (localStorage.getItem('theme') === 'dark') {
+    document.documentElement.setAttribute('data-theme', 'dark');
+}
+
+darkModeToggle.addEventListener('click', () => {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        localStorage.removeItem('theme');
+    } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+    }
+});
 
 setLanguage(langSelect.value);
 updateTrainSectionVisibility();

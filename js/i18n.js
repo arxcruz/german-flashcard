@@ -49,7 +49,12 @@ const translations = {
     adjRulesIntro: "Use estas terminações para declinar adjetivos.",
     adjRulesDefiniteTitle: "Com der/die/das (artigo definido)",
     adjRulesIndefiniteTitle: "Com ein/eine/ein (artigo indefinido)",
-    adjRulesPluralTitle: "Resumo rápido do plural"
+    adjRulesNoArticleTitle: "Sem artigo (ohne Artikel)",
+    adjRulesPluralTitle: "Resumo rápido do plural",
+    adjErrorListTitle: "Frases que você errou:",
+    adjNoErrors: "Parabéns, você não errou nenhuma frase!",
+    adjYourAnswer: "Sua resposta",
+    adjCorrectAnswer: "Correto"
   },
 
   en: {
@@ -101,7 +106,12 @@ const translations = {
     adjRulesIntro: "Use these endings for adjective declension.",
     adjRulesDefiniteTitle: "With der/die/das (definite article)",
     adjRulesIndefiniteTitle: "With ein/eine/ein (indefinite article)",
-    adjRulesPluralTitle: "Plural quick guide"
+    adjRulesNoArticleTitle: "Without article (ohne Artikel)",
+    adjRulesPluralTitle: "Plural quick guide",
+    adjErrorListTitle: "Sentences you got wrong:",
+    adjNoErrors: "Congratulations, you made no mistakes!",
+    adjYourAnswer: "Your answer",
+    adjCorrectAnswer: "Correct"
   },
 
   ru: {
@@ -153,7 +163,12 @@ const translations = {
     adjRulesIntro: "Используйте эти окончания для склонения прилагательных.",
     adjRulesDefiniteTitle: "С der/die/das (определенный артикль)",
     adjRulesIndefiniteTitle: "С ein/eine/ein (неопределенный артикль)",
-    adjRulesPluralTitle: "Кратко о множественном числе"
+    adjRulesNoArticleTitle: "Без артикля (ohne Artikel)",
+    adjRulesPluralTitle: "Кратко о множественном числе",
+    adjErrorListTitle: "Фразы, в которых вы ошиблись:",
+    adjNoErrors: "Поздравляем, вы не сделали ни одной ошибки!",
+    adjYourAnswer: "Ваш ответ",
+    adjCorrectAnswer: "Правильно"
   },
 
   it: {
@@ -205,7 +220,12 @@ const translations = {
     adjRulesIntro: "Usa queste desinenze per declinare gli aggettivi.",
     adjRulesDefiniteTitle: "Con der/die/das (articolo determinativo)",
     adjRulesIndefiniteTitle: "Con ein/eine/ein (articolo indeterminativo)",
-    adjRulesPluralTitle: "Guida rapida al plurale"
+    adjRulesNoArticleTitle: "Senza articolo (ohne Artikel)",
+    adjRulesPluralTitle: "Guida rapida al plurale",
+    adjErrorListTitle: "Frasi che hai sbagliato:",
+    adjNoErrors: "Congratulazioni, non hai fatto nessun errore!",
+    adjYourAnswer: "La tua risposta",
+    adjCorrectAnswer: "Corretto"
   }
 };
 
