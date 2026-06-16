@@ -73,7 +73,7 @@ body {
     box-sizing: border-box;
 }
 
-#tela-config, #game-container, #adjective-container {
+#tela-config, #game-container, #adjective-container, #prep-container {
     background-color: var(--bg-card);
     padding: 2rem;
     border-radius: 10px;
@@ -382,7 +382,7 @@ button.errado {
     background-color: var(--accent-hover);
 }
 
-#adj-header {
+#adj-header, #prep-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -393,7 +393,7 @@ button.errado {
     gap: 1rem;
 }
 
-#adj-score {
+#adj-score, #prep-score {
     display: flex;
     gap: 20px;
     font-size: 1rem;
@@ -401,7 +401,7 @@ button.errado {
     font-weight: 500;
 }
 
-#adj-back-btn {
+#adj-back-btn, #prep-back-btn {
     padding: 0.5rem 1rem;
     font-size: 0.9rem;
     background-color: var(--btn-menu-bg);
@@ -411,16 +411,16 @@ button.errado {
     border-radius: 5px;
 }
 
-#adj-back-btn:hover {
+#adj-back-btn:hover, #prep-back-btn:hover {
     background-color: var(--btn-menu-hover);
 }
 
-.adj-header-actions {
+.adj-header-actions, .prep-header-actions {
     display: flex;
     gap: 0.5rem;
 }
 
-#adj-rules-panel {
+#adj-rules-panel, #prep-rules-panel {
     text-align: left;
     background-color: var(--bg-rules);
     border: 1px solid var(--border-rules);
@@ -429,11 +429,11 @@ button.errado {
     margin-bottom: 1rem;
 }
 
-#adj-rules-panel h3 {
+#adj-rules-panel h3, #prep-rules-panel h3 {
     margin-top: 0;
 }
 
-#adj-rules-panel h4 {
+#adj-rules-panel h4, #prep-rules-panel h4 {
     margin-bottom: 0.5rem;
 }
 
@@ -467,7 +467,7 @@ button.errado {
     margin: 0.25rem 0;
 }
 
-#adj-card {
+#adj-card, #prep-card {
     background-color: var(--bg-card-inner);
     padding: 1.5rem 2rem;
     border-radius: 8px;
@@ -477,7 +477,7 @@ button.errado {
     justify-content: center;
 }
 
-#adj-sentence-display {
+#adj-sentence-display, #prep-sentence-display {
     font-size: 1.6rem;
     font-weight: 500;
     line-height: 1.5;
@@ -485,13 +485,13 @@ button.errado {
     word-break: break-word;
 }
 
-.adj-blank {
+.adj-blank, .prep-blank {
     color: var(--accent);
     font-weight: bold;
     letter-spacing: 2px;
 }
 
-.adj-answer {
+.adj-answer, .prep-answer {
     background-color: #28a745;
     color: white;
     padding: 0 3px;
@@ -499,21 +499,21 @@ button.errado {
     font-weight: bold;
 }
 
-#adj-hint-display {
+#adj-hint-display, #prep-hint-display {
     color: var(--text-hint);
     font-size: 0.85rem;
     display: block;
     margin-bottom: 0.5rem;
 }
 
-#adj-feedback-display {
+#adj-feedback-display, #prep-feedback-display {
     font-size: 1.1rem;
     font-weight: bold;
     min-height: 1.4rem;
     margin: 0.4rem 0 0 0;
 }
 
-#adj-translation-display {
+#adj-translation-display, #prep-translation-display {
     font-size: 1rem;
     font-style: italic;
     color: var(--text-muted);
@@ -521,7 +521,7 @@ button.errado {
     min-height: 1.2rem;
 }
 
-#adj-opcoes-container {
+#adj-opcoes-container, #prep-opcoes-container {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
@@ -529,7 +529,7 @@ button.errado {
     margin-top: 1.5rem;
 }
 
-#adj-opcoes-container button {
+#adj-opcoes-container button, #prep-opcoes-container button {
     padding: 0.75rem 1.4rem;
     font-size: 1.2rem;
     font-weight: bold;
@@ -543,23 +543,23 @@ button.errado {
     transition: background-color 0.2s, transform 0.1s;
 }
 
-#adj-opcoes-container button:hover:not(:disabled) {
+#adj-opcoes-container button:hover:not(:disabled), #prep-opcoes-container button:hover:not(:disabled) {
     background-color: var(--bg-hover);
     transform: translateY(-2px);
 }
 
-#adj-fim.hidden {
+#adj-fim.hidden, #prep-fim.hidden {
     display: none;
 }
 
-#adj-fim:not(.hidden) {
+#adj-fim:not(.hidden), #prep-fim:not(.hidden) {
     margin-top: 1rem;
     display: flex;
     flex-direction: column;
     gap: 0.75rem;
 }
 
-#adj-jogar-novamente-btn {
+#adj-jogar-novamente-btn, #prep-jogar-novamente-btn {
     padding: 1rem;
     font-size: 1.1rem;
     background-color: #28a745;
@@ -570,11 +570,11 @@ button.errado {
     border-radius: 5px;
 }
 
-#adj-jogar-novamente-btn:hover {
+#adj-jogar-novamente-btn:hover, #prep-jogar-novamente-btn:hover {
     background-color: #218838;
 }
 
-#adj-erros-lista {
+#adj-erros-lista, #prep-erros-lista {
     margin-top: 1rem;
     text-align: left;
     max-height: 200px;
@@ -584,24 +584,24 @@ button.errado {
     padding: 1rem;
 }
 
-#adj-erros-lista h3 {
+#adj-erros-lista h3, #prep-erros-lista h3 {
     margin-top: 0;
     padding-bottom: 0.5rem;
     border-bottom: 1px solid var(--border-light);
 }
 
-#adj-erros-lista ul {
+#adj-erros-lista ul, #prep-erros-lista ul {
     list-style: none;
     padding: 0;
     margin: 0;
 }
 
-#adj-erros-lista li {
+#adj-erros-lista li, #prep-erros-lista li {
     padding: 0.5rem;
     border-bottom: 1px solid var(--border-lighter);
 }
 
-#adj-erros-lista li:last-child {
+#adj-erros-lista li:last-child, #prep-erros-lista li:last-child {
     border-bottom: none;
 }
 
@@ -647,4 +647,13 @@ button.errado {
 
 [data-theme="dark"] .icon-dark {
     display: inline;
+}
+
+/* --- Preposition Game: case rationale --- */
+#prep-case-display {
+    font-size: 1rem;
+    font-weight: 600;
+    min-height: 1.2rem;
+    margin: 0.3rem 0 0 0;
+    color: var(--accent);
 }

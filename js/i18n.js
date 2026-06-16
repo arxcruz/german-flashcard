@@ -54,7 +54,24 @@ const translations = {
     adjErrorListTitle: "Frases que você errou:",
     adjNoErrors: "Parabéns, você não errou nenhuma frase!",
     adjYourAnswer: "Sua resposta",
-    adjCorrectAnswer: "Correto"
+    adjCorrectAnswer: "Correto",
+    prepExerciseBtn: "Wechselpräpositionen",
+    prepBackBtn: "Menu",
+    prepCorrect: "Correto!",
+    prepIncorrect: "Errado! Correto:",
+    prepEndScore: "Pontuação: {correct} de {total}",
+    prepPlayAgainBtn: "Próximo",
+    prepMenuBtn: "Menu",
+    prepRulesBtn: "Regras",
+    prepCloseRulesBtn: "Voltar ao exercício",
+    prepRulesTitle: "Wechselpräpositionen – Regras",
+    prepRulesMovement: "Exemplos de verbos de movimento: gehen, stellen, legen, setzen, hängen, stecken",
+    prepRulesPosition: "Exemplos de verbos de posição: sein, stehen, liegen, sitzen, hängen, stecken",
+    prepRulesArticleTitle: "Artigos definidos (Akkusativ / Dativ)",
+    prepErrorListTitle: "Frases que você errou:",
+    prepNoErrors: "Parabéns, você não errou nenhuma frase!",
+    prepYourAnswer: "Sua resposta",
+    prepCorrectAnswer: "Correto"
   },
 
   en: {
@@ -111,7 +128,24 @@ const translations = {
     adjErrorListTitle: "Sentences you got wrong:",
     adjNoErrors: "Congratulations, you made no mistakes!",
     adjYourAnswer: "Your answer",
-    adjCorrectAnswer: "Correct"
+    adjCorrectAnswer: "Correct",
+    prepExerciseBtn: "Wechselpräpositionen",
+    prepBackBtn: "Menu",
+    prepCorrect: "Correct!",
+    prepIncorrect: "Wrong! Correct:",
+    prepEndScore: "Score: {correct} out of {total}",
+    prepPlayAgainBtn: "Next",
+    prepMenuBtn: "Menu",
+    prepRulesBtn: "Rules",
+    prepCloseRulesBtn: "Back to exercise",
+    prepRulesTitle: "Wechselpräpositionen – Rules",
+    prepRulesMovement: "Example movement verbs: gehen, stellen, legen, setzen, hängen, stecken",
+    prepRulesPosition: "Example position verbs: sein, stehen, liegen, sitzen, hängen, stecken",
+    prepRulesArticleTitle: "Definite articles (Akkusativ / Dativ)",
+    prepErrorListTitle: "Sentences you got wrong:",
+    prepNoErrors: "Congratulations, you made no mistakes!",
+    prepYourAnswer: "Your answer",
+    prepCorrectAnswer: "Correct"
   },
 
   ru: {
@@ -168,7 +202,24 @@ const translations = {
     adjErrorListTitle: "Фразы, в которых вы ошиблись:",
     adjNoErrors: "Поздравляем, вы не сделали ни одной ошибки!",
     adjYourAnswer: "Ваш ответ",
-    adjCorrectAnswer: "Правильно"
+    adjCorrectAnswer: "Правильно",
+    prepExerciseBtn: "Wechselpräpositionen",
+    prepBackBtn: "Меню",
+    prepCorrect: "Правильно!",
+    prepIncorrect: "Неправильно! Правильно:",
+    prepEndScore: "Результат: {correct} из {total}",
+    prepPlayAgainBtn: "Следующий",
+    prepMenuBtn: "Меню",
+    prepRulesBtn: "Правила",
+    prepCloseRulesBtn: "Назад к упражнению",
+    prepRulesTitle: "Wechselpräpositionen – Правила",
+    prepRulesMovement: "Примеры глаголов движения: gehen, stellen, legen, setzen, hängen, stecken",
+    prepRulesPosition: "Примеры глаголов положения: sein, stehen, liegen, sitzen, hängen, stecken",
+    prepRulesArticleTitle: "Определённые артикли (Akkusativ / Dativ)",
+    prepErrorListTitle: "Фразы, в которых вы ошиблись:",
+    prepNoErrors: "Поздравляем, вы не сделали ни одной ошибки!",
+    prepYourAnswer: "Ваш ответ",
+    prepCorrectAnswer: "Правильно"
   },
 
   it: {
@@ -225,7 +276,24 @@ const translations = {
     adjErrorListTitle: "Frasi che hai sbagliato:",
     adjNoErrors: "Congratulazioni, non hai fatto nessun errore!",
     adjYourAnswer: "La tua risposta",
-    adjCorrectAnswer: "Corretto"
+    adjCorrectAnswer: "Corretto",
+    prepExerciseBtn: "Wechselpräpositionen",
+    prepBackBtn: "Menu",
+    prepCorrect: "Corretto!",
+    prepIncorrect: "Sbagliato! Corretto:",
+    prepEndScore: "Punteggio: {correct} su {total}",
+    prepPlayAgainBtn: "Prossimo",
+    prepMenuBtn: "Menu",
+    prepRulesBtn: "Regole",
+    prepCloseRulesBtn: "Torna all'esercizio",
+    prepRulesTitle: "Wechselpräpositionen – Regole",
+    prepRulesMovement: "Esempi di verbi di movimento: gehen, stellen, legen, setzen, hängen, stecken",
+    prepRulesPosition: "Esempi di verbi di posizione: sein, stehen, liegen, sitzen, hängen, stecken",
+    prepRulesArticleTitle: "Articoli determinativi (Akkusativ / Dativ)",
+    prepErrorListTitle: "Frasi che hai sbagliato:",
+    prepNoErrors: "Congratulazioni, non hai fatto nessun errore!",
+    prepYourAnswer: "La tua risposta",
+    prepCorrectAnswer: "Corretto"
   }
 };
 

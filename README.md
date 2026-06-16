@@ -1,11 +1,12 @@
 # German Flashcards
 
-A browser-based flashcard app for learning German vocabulary, verbs, and adjective declensions.
+A browser-based flashcard app for learning German vocabulary, verbs, adjective declensions, and two-way prepositions.
 
 ## Features
 
 - **Memory Game** — Match German words/verbs with their translations (Portuguese, English, Russian, Italian)
 - **Adjective Declension** — Practice adjective endings for definite, indefinite, and no-article contexts
+- **Wechselpräpositionen** — Practice accusative vs dative article choice with two-way prepositions
 - **Multi-language UI** — Interface available in Portuguese, English, Russian, and Italian
 - **Dark Mode** — Toggle between light and dark themes (persisted in localStorage)
 - **Error Training** — Review and retrain words you got wrong
@@ -31,6 +32,7 @@ Then open http://localhost:8000.
 │   ├── app.js              # App initialization and event wiring
 │   ├── memory-game.js      # Memory game logic
 │   ├── adjective-game.js   # Adjective declension exercise
+│   ├── preposition-game.js # Wechselpräpositionen exercise
 │   ├── i18n.js             # Translations and language switching
 │   └── storage.js          # localStorage helpers for error tracking
 └── data/                   # CSV files with vocabulary and verb lists

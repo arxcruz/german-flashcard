@@ -3,6 +3,7 @@ import { setLanguage } from './i18n.js';
 import { getSavedErrors, clearSavedErrors, updateTrainSectionVisibility } from './storage.js';
 import { prepararJogo, iniciarPartida, replayGame } from './memory-game.js';
 import { iniciarAdjetivos, setupAdjectiveListeners } from './adjective-game.js';
+import { iniciarPreposicoes, setupPrepositionListeners } from './preposition-game.js';
 
 const darkModeToggle = document.getElementById('dark-mode-toggle');
 const telaConfig = document.getElementById('tela-config');
@@ -20,6 +21,7 @@ const memoryGameConfig = document.getElementById('memory-game-config');
 const openMemoryMenuBtn = document.getElementById('open-memory-menu-btn');
 const backToMainMenuBtn = document.getElementById('back-to-main-menu-btn');
 const iniciarAdjetivosBtn = document.getElementById('iniciar-adjetivos-btn');
+const iniciarPreposicoesBtn = document.getElementById('iniciar-preposicoes-btn');
 
 function showMainMenu() {
     mainMenu.classList.remove('hidden');
@@ -68,6 +70,9 @@ novoJogoBtn.addEventListener('click', () => {
 
 iniciarAdjetivosBtn.addEventListener('click', iniciarAdjetivos);
 setupAdjectiveListeners();
+
+iniciarPreposicoesBtn.addEventListener('click', iniciarPreposicoes);
+setupPrepositionListeners();
 
 if (localStorage.getItem('theme') === 'dark') {
     document.documentElement.setAttribute('data-theme', 'dark');
