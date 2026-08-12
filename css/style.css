@@ -1,0 +1,659 @@
+:root {
+    --bg-page: #f0f2f5;
+    --bg-card: #ffffff;
+    --bg-card-inner: #e9ecef;
+    --bg-input: #fff;
+    --bg-disabled: #f9f9f9;
+    --bg-hover: #f8f9fa;
+    --bg-rules: #f8f9fb;
+    --bg-train: #fffbe6;
+    --text-primary: #333;
+    --text-secondary: #444;
+    --text-muted: #555;
+    --text-hint: #888;
+    --text-verb: #000;
+    --border-main: #ccc;
+    --border-light: #eee;
+    --border-lighter: #f0f0f0;
+    --border-rules: #e3e7ef;
+    --border-rules-cell: #d6dce5;
+    --border-train: #ffe58f;
+    --text-train: #d46b08;
+    --shadow: rgba(0, 0, 0, 0.1);
+    --accent: #007bff;
+    --accent-hover: #0056b3;
+    --btn-secondary-bg: none;
+    --btn-secondary-hover: #f0f0f0;
+    --btn-secondary-text: #555;
+    --btn-menu-bg: #6c757d;
+    --btn-menu-hover: #5a6268;
+}
+
+[data-theme="dark"] {
+    --bg-page: #1a1a2e;
+    --bg-card: #16213e;
+    --bg-card-inner: #0f3460;
+    --bg-input: #1a1a2e;
+    --bg-disabled: #1a1a2e;
+    --bg-hover: #0f3460;
+    --bg-rules: #1a1a2e;
+    --bg-train: #2a2a1e;
+    --text-primary: #e0e0e0;
+    --text-secondary: #c0c0c0;
+    --text-muted: #a0a0a0;
+    --text-hint: #888;
+    --text-verb: #f0f0f0;
+    --border-main: #3a3a5e;
+    --border-light: #2a2a4e;
+    --border-lighter: #2a2a4e;
+    --border-rules: #3a3a5e;
+    --border-rules-cell: #3a3a5e;
+    --border-train: #5a5a2e;
+    --text-train: #faad14;
+    --shadow: rgba(0, 0, 0, 0.4);
+    --accent: #4dabf7;
+    --accent-hover: #339af0;
+    --btn-secondary-bg: transparent;
+    --btn-secondary-hover: #0f3460;
+    --btn-secondary-text: #a0a0a0;
+    --btn-menu-bg: #3a3a5e;
+    --btn-menu-hover: #4a4a6e;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    margin: 0;
+    padding: 1rem;
+    box-sizing: border-box;
+}
+
+#tela-config, #game-container, #adjective-container, #prep-container {
+    background-color: var(--bg-card);
+    padding: 2rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px var(--shadow);
+    text-align: center;
+    width: 100%;
+    max-width: 500px;
+}
+
+.hidden { 
+    display: none; 
+}
+
+/* --- Tela de Configuração --- */
+.config-option { 
+    margin: 1.25rem 0; 
+    text-align: left; 
+}
+
+#main-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+#memory-game-config {
+    text-align: left;
+}
+
+#back-to-main-menu-btn {
+    width: 100%;
+    margin-top: 0.75rem;
+}
+
+.config-option label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.config-option select {
+    width: 100%;
+    padding: 0.8rem;
+    font-size: 1rem;
+    border-radius: 5px;
+    border: 1px solid var(--border-main);
+    background-color: var(--bg-input);
+    color: var(--text-primary);
+}
+
+select:disabled, button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background-color: var(--bg-disabled);
+}
+
+#iniciar-btn {
+    width: 100%;
+    padding: 1rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    margin-top: 1rem;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+#iniciar-btn:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+}
+
+/* Seção de Treino de Erros */
+#secao-treino-erros {
+    background-color: var(--bg-train);
+    border: 1px solid var(--border-train);
+    border-radius: 8px;
+    padding: 1rem;
+    margin: 1.5rem 0;
+}
+
+#contador-erros-salvos {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    font-weight: bold;
+    color: var(--text-train);
+}
+
+.botoes-treino {
+    display: flex;
+    gap: 1rem;
+}
+
+#treinar-erros-btn {
+    flex-grow: 1;
+    background-color: #faad14;
+    color: #fff;
+    border: none;
+    padding: 0.8rem;
+    font-size: 1rem;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+#treinar-erros-btn:hover {
+    background-color: #d48806;
+}
+
+.btn-secundario {
+    background: var(--btn-secondary-bg);
+    border: 1px solid var(--border-main);
+    color: var(--btn-secondary-text);
+    padding: 0.8rem;
+    font-size: 0.9rem;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.btn-secundario:hover {
+    background-color: var(--btn-secondary-hover);
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--border-light);
+    margin: 1.5rem 0;
+}
+
+#iniciar-novo-jogo-label {
+    text-align: center;
+    color: var(--text-hint);
+    font-weight: bold;
+    margin-bottom: 0;
+}
+
+
+/* --- Tela do Jogo --- */
+#game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border-light);
+    padding-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+#score-container { 
+    display: flex; 
+    gap: 20px; 
+    font-size: 1rem; 
+    text-align: left; 
+    flex-grow: 1;
+}
+#score-container span {
+    font-weight: 500;
+}
+
+#novo-jogo-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    background-color: var(--btn-menu-bg);
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+#novo-jogo-btn:hover {
+    background-color: var(--btn-menu-hover);
+}
+
+#card {
+    background-color: var(--bg-card-inner);
+    padding: 2rem;
+    border-radius: 8px;
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#verbo-display {
+    font-size: 2.5rem;
+    margin: 0;
+    color: var(--text-verb);
+}
+
+#feedback-display {
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--accent);
+    min-height: 20px;
+    margin-top: 1rem;
+}
+
+#opcoes-container { 
+    margin-top: 1.5rem; 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); 
+    gap: 1rem; 
+}
+
+#opcoes-container button {
+    padding: 1rem;
+    font-size: 1.1rem;
+    border: 1px solid var(--border-main);
+    border-radius: 5px;
+    background-color: var(--bg-input);
+    color: var(--text-primary);
+    transition: background-color 0.2s, transform 0.1s;
+    cursor: pointer;
+}
+
+#opcoes-container button:hover:not(:disabled) {
+    background-color: var(--bg-hover);
+    transform: translateY(-2px);
+}
+
+button.correto { 
+    background-color: #28a745 !important; 
+    color: white; 
+    border-color: #28a745; 
+}
+
+button.errado { 
+    background-color: #dc3545 !important; 
+    color: white; 
+    border-color: #dc3545; 
+}
+
+/* --- Tela de Fim de Jogo --- */
+#fim-de-jogo { 
+    margin-top: 1rem; 
+}
+
+#erros-lista {
+    margin-top: 2rem;
+    text-align: left;
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid var(--border-light);
+    border-radius: 5px;
+    padding: 1rem;
+}
+
+#erros-lista h3 {
+    margin-top: 0;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-light);
+}
+
+#erros-lista ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#erros-lista li {
+    padding: 0.5rem;
+    border-bottom: 1px solid var(--border-lighter);
+}
+
+#erros-lista li:last-child {
+    border-bottom: none;
+}
+
+#jogar-novamente-btn { 
+    margin-top: 1.5rem; 
+    padding: 1rem; 
+    font-size: 1.2rem; 
+    background-color: #28a745; 
+    color: white; 
+    border: none; 
+    width: 100%; 
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+}
+#jogar-novamente-btn:hover {
+    background-color: #218838;
+}
+
+/* --- Adjective Declension Exercise --- */
+.section-label {
+    text-align: center;
+    color: var(--text-hint);
+    font-weight: bold;
+    margin: 0 0 0.5rem 0;
+}
+
+.btn-exercise {
+    width: 100%;
+    padding: 0.85rem;
+    font-size: 1rem;
+    font-weight: bold;
+    background-color: var(--accent);
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.btn-exercise:hover {
+    background-color: var(--accent-hover);
+}
+
+#adj-header, #prep-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--border-light);
+    padding-bottom: 1rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+#adj-score, #prep-score {
+    display: flex;
+    gap: 20px;
+    font-size: 1rem;
+    flex-grow: 1;
+    font-weight: 500;
+}
+
+#adj-back-btn, #prep-back-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    background-color: var(--btn-menu-bg);
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+#adj-back-btn:hover, #prep-back-btn:hover {
+    background-color: var(--btn-menu-hover);
+}
+
+.adj-header-actions, .prep-header-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+#adj-rules-panel, #prep-rules-panel {
+    text-align: left;
+    background-color: var(--bg-rules);
+    border: 1px solid var(--border-rules);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+}
+
+#adj-rules-panel h3, #prep-rules-panel h3 {
+    margin-top: 0;
+}
+
+#adj-rules-panel h4, #prep-rules-panel h4 {
+    margin-bottom: 0.5rem;
+}
+
+.adj-rules-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.adj-rules-table th,
+.adj-rules-table td {
+    border: 1px solid var(--border-rules-cell);
+    padding: 0.35rem 0.45rem;
+    text-align: center;
+}
+
+.adj-rules-table th:first-child,
+.adj-rules-table td:first-child {
+    text-align: left;
+    font-weight: 600;
+}
+
+.adj-rules-list {
+    margin-top: 0.25rem;
+    margin-bottom: 1rem;
+    padding-left: 1.1rem;
+}
+
+.adj-rules-list li {
+    margin: 0.25rem 0;
+}
+
+#adj-card, #prep-card {
+    background-color: var(--bg-card-inner);
+    padding: 1.5rem 2rem;
+    border-radius: 8px;
+    min-height: 130px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+#adj-sentence-display, #prep-sentence-display {
+    font-size: 1.6rem;
+    font-weight: 500;
+    line-height: 1.5;
+    margin: 0 0 0.4rem 0;
+    word-break: break-word;
+}
+
+.adj-blank, .prep-blank {
+    color: var(--accent);
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.adj-answer, .prep-answer {
+    background-color: #28a745;
+    color: white;
+    padding: 0 3px;
+    border-radius: 3px;
+    font-weight: bold;
+}
+
+#adj-hint-display, #prep-hint-display {
+    color: var(--text-hint);
+    font-size: 0.85rem;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+#adj-feedback-display, #prep-feedback-display {
+    font-size: 1.1rem;
+    font-weight: bold;
+    min-height: 1.4rem;
+    margin: 0.4rem 0 0 0;
+}
+
+#adj-translation-display, #prep-translation-display {
+    font-size: 1rem;
+    font-style: italic;
+    color: var(--text-muted);
+    margin: 0.3rem 0 0 0;
+    min-height: 1.2rem;
+}
+
+#adj-opcoes-container, #prep-opcoes-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: center;
+    margin-top: 1.5rem;
+}
+
+#adj-opcoes-container button, #prep-opcoes-container button {
+    padding: 0.75rem 1.4rem;
+    font-size: 1.2rem;
+    font-weight: bold;
+    font-family: monospace;
+    border: 2px solid var(--border-main);
+    border-radius: 8px;
+    background-color: var(--bg-input);
+    color: var(--text-primary);
+    cursor: pointer;
+    min-width: 72px;
+    transition: background-color 0.2s, transform 0.1s;
+}
+
+#adj-opcoes-container button:hover:not(:disabled), #prep-opcoes-container button:hover:not(:disabled) {
+    background-color: var(--bg-hover);
+    transform: translateY(-2px);
+}
+
+#adj-fim.hidden, #prep-fim.hidden {
+    display: none;
+}
+
+#adj-fim:not(.hidden), #prep-fim:not(.hidden) {
+    margin-top: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+#adj-jogar-novamente-btn, #prep-jogar-novamente-btn {
+    padding: 1rem;
+    font-size: 1.1rem;
+    background-color: #28a745;
+    color: white;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+#adj-jogar-novamente-btn:hover, #prep-jogar-novamente-btn:hover {
+    background-color: #218838;
+}
+
+#adj-erros-lista, #prep-erros-lista {
+    margin-top: 1rem;
+    text-align: left;
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid var(--border-light);
+    border-radius: 5px;
+    padding: 1rem;
+}
+
+#adj-erros-lista h3, #prep-erros-lista h3 {
+    margin-top: 0;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-light);
+}
+
+#adj-erros-lista ul, #prep-erros-lista ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+#adj-erros-lista li, #prep-erros-lista li {
+    padding: 0.5rem;
+    border-bottom: 1px solid var(--border-lighter);
+}
+
+#adj-erros-lista li:last-child, #prep-erros-lista li:last-child {
+    border-bottom: none;
+}
+
+/* --- Dark Mode Toggle --- */
+.config-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.config-header h1 {
+    margin: 0;
+}
+
+.dark-mode-btn {
+    background: none;
+    border: 1px solid var(--border-main);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1.3rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-primary);
+    transition: background-color 0.2s;
+    flex-shrink: 0;
+}
+
+.dark-mode-btn:hover {
+    background-color: var(--bg-hover);
+}
+
+.icon-dark {
+    display: none;
+}
+
+[data-theme="dark"] .icon-light {
+    display: none;
+}
+
+[data-theme="dark"] .icon-dark {
+    display: inline;
+}
+
+/* --- Preposition Game: case rationale --- */
+#prep-case-display {
+    font-size: 1rem;
+    font-weight: 600;
+    min-height: 1.2rem;
+    margin: 0.3rem 0 0 0;
+    color: var(--accent);
+}
